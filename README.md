@@ -56,7 +56,7 @@ ZARD separates parsing, documentation generation, optional type enrichment, and 
 | --- | --- | --- |
 | [`zard`](.) | Parser & Model | Parses Ruby source into a versioned, static document model (`Zard::Model::V1`) with source spans and provenance. |
 | [`zard-doc`](zard-doc) | Renderer & CLI | Renders API documentation from the ZARD model into Markdown, and provides the `zard-doc` CLI tool. |
-| [`zard-rigor`](zard-rigor) | Optional adapter | Enriches JSON exports through the released Rigor 0.4.5 CLI (`lens/v0` revision 1), without loading analyzer internals. |
+| [`zard-rigor`](zard-rigor) | Optional adapter | Enriches JSON exports through the released Rigor 0.5.0 CLI (`lens/v0` revision 1), without loading analyzer internals. |
 | [`zard-doc-astro`](zard-doc-astro/README.md) (unreleased) | Astro presentation | Consumes JSON exports to produce unstyled API HTML and Starlight page data. Consumer sites own CSS and publication. Not yet published to npm. |
 
 ---

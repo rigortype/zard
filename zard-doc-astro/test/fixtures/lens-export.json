@@ -1,6 +1,6 @@
 {
   "schema": "zard-doc/v0",
-  "revision": 1,
+  "revision": 2,
   "producer": {
     "zard": "0.0.2",
     "zard_doc": "0.0.2"
@@ -36,6 +36,7 @@
           "namespace": null,
           "display_name": "Order",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Order.md",
@@ -74,6 +75,7 @@
           "namespace": "Order",
           "display_name": "Order#amount",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Order.md",
@@ -112,6 +114,7 @@
           "namespace": "Order",
           "display_name": "Order#note",
           "visibility": "public",
+          "publication": "public",
           "parameters": [
             "text",
             "*rest",
@@ -262,6 +265,7 @@
           "namespace": "Order",
           "display_name": "Order#each_line",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Order.md",
@@ -300,6 +304,7 @@
           "namespace": "Order",
           "display_name": "Order#broken",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Order.md",
@@ -338,6 +343,7 @@
           "namespace": null,
           "display_name": "Shop",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Shop.md",
@@ -403,6 +409,7 @@
           "namespace": "Shop",
           "display_name": "Shop::LIMIT",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Shop.md",
@@ -441,6 +448,7 @@
           "namespace": "Shop",
           "display_name": "Shop#label",
           "visibility": "public",
+          "publication": "public",
           "parameters": [
             "n"
           ],
@@ -541,6 +549,7 @@
           "namespace": "Shop",
           "display_name": "Shop#scale",
           "visibility": "public",
+          "publication": "public",
           "parameters": [
             "num"
           ],
@@ -622,6 +631,7 @@
           "namespace": "Shop",
           "display_name": "Shop#total",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Shop.md",
@@ -660,6 +670,7 @@
           "namespace": "Shop",
           "display_name": "Shop#fetch",
           "visibility": "public",
+          "publication": "public",
           "parameters": [
             "id"
           ],
@@ -717,6 +728,7 @@
           "namespace": "Shop",
           "display_name": "Shop#name",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Shop.md",
@@ -755,6 +767,7 @@
           "namespace": "Shop",
           "display_name": "Shop#code",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Shop.md",
@@ -793,6 +806,7 @@
           "namespace": "Shop",
           "display_name": "Shop.build",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Shop.md",
@@ -839,6 +853,7 @@
           "namespace": "Shop",
           "display_name": "Shop#price",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Shop.md",
@@ -878,6 +893,7 @@
           "namespace": "Shop",
           "display_name": "Shop.registry",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Shop.md",
@@ -924,6 +940,7 @@
           "namespace": "Shop",
           "display_name": "Shop#title",
           "visibility": "public",
+          "publication": "public",
           "parameters": [
             "n"
           ],
@@ -964,6 +981,7 @@
           "namespace": null,
           "display_name": "Util",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": null,
           "page": "app/Util.md",
@@ -1002,6 +1020,7 @@
           "namespace": "Util",
           "display_name": "Util.helper",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/Util.md",
@@ -1040,6 +1059,7 @@
           "namespace": null,
           "display_name": "#top_helper",
           "visibility": "public",
+          "publication": "public",
           "parameters": [],
           "parameter_details": [],
           "page": "app/_top-level.md",
@@ -1123,7 +1143,7 @@
     "revision": 1,
     "producer": {
       "name": "rigor",
-      "version": "0.4.5",
+      "version": "0.5.0",
       "engine_source": null
     },
     "context": {
@@ -1137,11 +1157,11 @@
       "plugins": [
         {
           "id": "rbs-inline",
-          "version": "0.4.5"
+          "version": "0.5.0"
         }
       ],
       "lockfiles": [],
-      "digest": "xxh3-64:55a90c162c58629d"
+      "digest": "xxh3-64:a14c48f220d21416"
     },
     "capabilities": [
       "class",
@@ -1154,7 +1174,9 @@
       "alias",
       "body_return",
       "diagnostics",
-      "inputs"
+      "inputs",
+      "claims",
+      "extrbs"
     ],
     "files": [
       {
@@ -2578,6 +2600,7 @@
         "key": "[\"Object\",\"instance\",\"top_helper\"]"
       }
     ],
+    "claims": null,
     "adapter": {
       "name": "zard-rigor",
       "version": "0.0.2",

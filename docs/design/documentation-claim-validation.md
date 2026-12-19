@@ -2,7 +2,7 @@
 
 Status: **producer contract accepted; runtime capability not implemented or released.** [Rigor PR #2779](https://github.com/rigortype/rigor/pull/2779) ratified the contract at `fc8a97f10cb4c39abecbf344a19f26396d8a4835`. This document replaces the earlier Zard proposal with a consumer handoff. The binding definitions are the [pinned lens-claims specification](https://github.com/rigortype/rigor/blob/fc8a97f10cb4c39abecbf344a19f26396d8a4835/docs/internal-spec/lens-claims.md) and [ADR-113 amendment](https://github.com/rigortype/rigor/blob/fc8a97f10cb4c39abecbf344a19f26396d8a4835/docs/adr/113-rigor-lens.md#amendment-2026-11-04--documentation-claim-checking-as-agreed-with-zard-in-2737). Those sources take precedence over this integration summary.
 
-Zard #5 remains gated on a released producer advertising `claims` and passing real CLI conformance fixtures. The current adapter still accepts Rigor 0.4.5 and `lens/v0` revision 1; this documentation change neither enables checking nor changes its allowlist. The separation in [ADR 0001](../adr/0001-contract-and-documentation-channels.md) and [ADR 0003](../adr/0003-package-boundaries-and-rigor-lens.md) remains: ZARD owns documentation syntax and attachment, Rigor owns type grammar, resolution and proofs.
+Zard #5 remains gated on a released producer advertising `claims` and passing real CLI conformance fixtures. The current adapter accepts Rigor 0.5.0 and `lens/v0` revision 1, and does not send claim requests yet. The separation in [ADR 0001](../adr/0001-contract-and-documentation-channels.md) and [ADR 0003](../adr/0003-package-boundaries-and-rigor-lens.md) remains: ZARD owns documentation syntax and attachment, Rigor owns type grammar, resolution and proofs.
 
 ## One lens call
 

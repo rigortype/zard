@@ -87,7 +87,7 @@ class RigorTypeReferenceLinksTest < Minitest::Test
           "--lens-root", root, "--rigor-command", command, "--lens-workers", "0"]
         assert_equal 0, Zard::Doc::CLI.run(arguments, stdout: output, stderr: errors), errors.string
         actual = JSON.parse(output.string)
-        assert_equal "0.4.5", actual.fetch("lens").fetch("producer").fetch("version")
+        assert_equal Zard::Rigor::Compatibility::DATA.fetch("default_version"), actual.fetch("lens").fetch("producer").fetch("version")
         assert_equal build(root, layout: layout), actual
         assert_equal JSON.parse(File.read(File.join(ASTRO, name))), actual
       end

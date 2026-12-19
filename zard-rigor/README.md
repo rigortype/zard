@@ -1,16 +1,28 @@
 # zard-rigor
 
-Optional, experimental adapter from the **released Rigor 0.4.5 CLI** to
+Optional, experimental adapter from the **released Rigor 0.5.0 CLI** to
 `zard-doc/v0` revisions 1 and 2. It accepts only `lens/v0` revision 1; this is not
 the future stable lens protocol. Neither `zard` nor `zard-doc` loads Rigor.
 
 Version 0.0.2 is the first release of this optional gem. Add `gem "zard-rigor", "~> 0.0.2"` to your Gemfile alongside `zard-doc`.
 It depends on `rbs ~> 4.0` to read signature text; RBS 4.2 alone would exclude Ruby 3.2.
-Install `zard-rigor` alongside `zard-doc`, and install `rigortype` 0.4.5 in
+Install `zard-rigor` alongside `zard-doc`, and install `rigortype` 0.5.0 in
 the environment used by the executable. Projects using `rigor-rbs-inline`
 also need `rbs-inline` (the shared fixture uses 0.14.0). The child process
 runs outside the caller's Bundler environment, so its executable must have
 access to its own dependencies. A wrapper executable can select that environment.
+
+Rigor 0.5.0 reads inline RBS with its built-in reader by default. That reader does
+not read a file using some constructs, such as `# @rbs generic`, in full, so
+signatures from that file fall back to inference. To keep them, set the plugin's
+reader in the Rigor configuration and make `rbs-inline` available to Rigor:
+
+```yaml
+plugins:
+  - gem: rigor-rbs-inline
+    config:
+      reader: rbs-inline
+```
 
 ```sh
 zard-doc build --config zard-doc.yml --format json \
@@ -49,11 +61,12 @@ in the calling build job. This adapter adds no persistent cache.
 `zard-doc-astro` owns the HTML presentation. It shows member signatures and
 definition body returns separately, escaping Rigor's display text verbatim.
 Consumer applications own all CSS. Revision 1 does not provide
-plugin-synthesized members or the reserved `@extrbs` semantics. Missing capabilities and omissions are not empty type sets.
-Rigor 0.4.5 supplies constant value slots and alias/module-function sites. The
+plugin-synthesized members. Rigor 0.5.0 reads `# @extrbs` lines; ZARD keeps their
+source text and shows Rigor's resulting facts separately. Missing capabilities and omissions are not empty type sets.
+Rigor 0.5.0 supplies constant value slots and alias/module-function sites. The
 adapter preserves these facts; a module function's public singleton binding
 does not expose its private instance signature or relabel its body return.
-Only Rigor 0.4.5 is supported; regenerate older exports with that executable.
+Only Rigor 0.5.0 is supported; regenerate older exports with that executable.
 Unavailable bindings carry explicit reasons for unsupported constructs or
 capabilities, target failures, ambiguous sites and unmatched declarations.
 Producer omission explanations are attached only after exact byte-span/name
@@ -73,7 +86,7 @@ syntax (`self`, `void`, `bool`, `untyped` …) are never references. Text that
 does not parse, or does not have a single overload, keeps its literal spelling
 and adds a diagnostic.
 
-Rigor 0.4.5 spells contract signatures from resolved RBS definitions, so every
+Rigor 0.5.0 spells contract signatures from resolved RBS definitions, so every
 class and interface name there is absolute (`::App::Foo`); a relative name is a
 type variable, such as a class's `T`, and is skipped. An inferred return
 (`provenance: inferred`) is spelled with the full constant path without a
@@ -108,7 +121,7 @@ rendering signatures literally.
 
 ## Documentation claim validation
 
-The producer contract is accepted in [Rigor PR #2779](https://github.com/rigortype/rigor/pull/2779), but claim checking is not implemented or released. The [consumer integration handoff](../docs/design/documentation-claim-validation.md) follows the [ratified specification](https://github.com/rigortype/rigor/blob/fc8a97f10cb4c39abecbf344a19f26396d8a4835/docs/internal-spec/lens-claims.md). Zard #5 remains gated on a released, verified producer advertising `claims`; this adapter's current Rigor 0.4.5 allowlist is unchanged.
+The producer contract is accepted in [Rigor PR #2779](https://github.com/rigortype/rigor/pull/2779), and Rigor 0.5.0 provides `rigor lens --claims`, but this adapter does not use it yet. The [consumer integration handoff](../docs/design/documentation-claim-validation.md) follows the [ratified specification](https://github.com/rigortype/rigor/blob/fc8a97f10cb4c39abecbf344a19f26396d8a4835/docs/internal-spec/lens-claims.md). Claim checking in ZARD is tracked by Zard #5.
 
 The accepted interface extends one lens call with `--claims REQUEST --format json`, without a preflight. Requests use `lens-claims-request/v0`; the lens `claims` section uses `lens-claims/v0`. Their revision 1 is versioned jointly, with grammar `rbs` and XXH3 request/source digests. The request puts type text in each row's top-level `claim`; results bind to same-session sites and return `compatible`, `conflict`, `unknown`, `invalid_claim` or `unavailable`. A failed target is unavailable, while an in-file span with no declaration is unknown rather than a request integrity error.
 

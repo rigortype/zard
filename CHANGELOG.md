@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Link named class and module types in Rigor lens signatures to their documented declarations, within the binding's documentation scope and then its direct documentation dependencies. Ambiguous and excluded declarations stay literal with diagnostics ([#17](https://github.com/rigortype/zard/issues/17), [#32](https://github.com/rigortype/zard/pull/32)).
 - Accept file-layout exports in `zard-doc-astro`.
 
+### Changed
+
+- Require Rigor 0.5.0 for experimental lens exports; Rigor 0.4.5 is no longer accepted. Rigor 0.5.0 reads `# @extrbs` lines, and files using `# @rbs generic` need `reader: rbs-inline` to keep their inline signatures ([#34](https://github.com/rigortype/zard/issues/34)).
+
 ## [0.0.2] - 2026-10-19
 
 Generate scoped API documentation and versioned JSON for static sites, optionally enriched by released Rigor lens facts. This release also adds annotation formatting and an unstyled Astro presentation package; consumer sites own styling and publication.

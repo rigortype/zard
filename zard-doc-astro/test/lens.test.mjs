@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createReference } from '../src/index.mjs';
 
-// Real zard-doc + Rigor 0.4.5 output over Rigor's pinned shared fixture.
+// Real zard-doc + Rigor 0.5.0 output over Rigor's pinned shared fixture.
 const fixture = () => JSON.parse(readFileSync(new URL('fixtures/lens-export.json', import.meta.url), 'utf8'));
 
 test('renders released constant facts and keeps module-function signatures separate', () => {
@@ -57,6 +57,7 @@ test('rejects incompatible lens data and dangling joins instead of publishing gu
     (data) => { data.lens.revision = 2; },
     (data) => { data.lens.producer.version = '0.4.3'; },
     (data) => { data.lens.producer.version = '0.4.4'; },
+    (data) => { data.lens.producer.version = '0.4.5'; },
     (data) => { data.lens.bindings[0].site_key = 'missing'; },
     (data) => { data.lens.bindings.pop(); },
     (data) => { data.lens.members[0].sites = ['missing']; },
@@ -135,13 +136,15 @@ test('released overloads, generic block signature and extended annotation render
   assert.match(transform, /Returns<\/dt><dd><code>::String<\/code> — sig/);
 });
 
-test('reserved extrbs stays source text while rendered facts retain the released inferred dynamic origin', () => {
+test('extrbs stays source text while rendered facts come from the released producer', () => {
   const data = boundaries();
   const row = data.scopes[0].declarations.find((row) => row.name === 'reserved');
   assert.equal(row.contracts[0].channel, 'extrbs');
   assert.equal(row.contracts[0].raw, '# @extrbs (String value) -> Integer');
   assert.equal(row.contracts[0].payload, '(String value) -> Integer');
   const body = declarationBody(createReference(data), row);
-  assert.match(body, /untyped<\/code> \(dynamic; inferred return is untyped\) — inferred/);
-  assert.doesNotMatch(body, /(?:-&gt;|<code>)\s*(?:::)?Integer| — extrbs/);
+  assert.match(body, /\(::String value\) -&gt; ::Integer/);
+  assert.match(body, /Returns<\/dt><dd><code>::Integer<\/code> — inline/);
+  assert.match(body, /Body return for this definition<\/strong><br><code>String<\/code> — inferred/);
+  assert.doesNotMatch(body, / — extrbs/);
 });

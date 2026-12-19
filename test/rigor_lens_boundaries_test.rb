@@ -52,7 +52,7 @@ class RigorLensBoundariesTest < Minitest::Test
     end
   end
 
-  def test_preserves_reserved_extrbs_source_without_promoting_it_to_a_type_fact
+  def test_keeps_extrbs_source_text_beside_the_producer_type_fact
     with_project do |root, export|
       original = export.fetch("scopes").first.fetch("declarations").find { |row| row.fetch("name") == "reserved" }
       result = enrich(root, export)
@@ -66,9 +66,9 @@ class RigorLensBoundariesTest < Minitest::Test
       span = contract.fetch("span")
       assert_equal contract.fetch("raw"), source.byteslice(span.fetch("start_offset")...span.fetch("end_offset"))
       member = result.fetch("lens").fetch("members").find { |item| item.fetch("name") == "reserved" }
-      assert_equal "single_site", member.fetch("basis")
+      assert_equal "contract", member.fetch("basis")
       value = member.fetch("overloads").first.fetch("return")
-      assert_equal ["dynamic", "untyped", "inferred"], value.values_at("state", "type", "provenance")
+      assert_equal ["typed", "::Integer", "inline"], value.values_at("state", "type", "provenance")
     end
   end
 
@@ -93,7 +93,7 @@ class RigorLensBoundariesTest < Minitest::Test
 
     with_project do |root, export|
       actual = Zard::Rigor::Lens.new(root: root, command: command, workers: 0).enrich(export, base: root)
-      assert_equal "0.4.5", actual.fetch("lens").fetch("producer").fetch("version")
+      assert_equal Zard::Rigor::Compatibility::DATA.fetch("default_version"), actual.fetch("lens").fetch("producer").fetch("version")
       assert_equal enrich(root, export), actual
       astro_fixture = JSON.parse(File.read(File.expand_path("../zard-doc-astro/test/fixtures/lens-boundaries-export.json", __dir__)))
       assert_equal astro_fixture, actual

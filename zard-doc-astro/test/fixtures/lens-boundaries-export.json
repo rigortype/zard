@@ -791,7 +791,7 @@
     "revision": 1,
     "producer": {
       "name": "rigor",
-      "version": "0.4.5",
+      "version": "0.5.0",
       "engine_source": null
     },
     "context": {
@@ -805,11 +805,11 @@
       "plugins": [
         {
           "id": "rbs-inline",
-          "version": "0.4.5"
+          "version": "0.5.0"
         }
       ],
       "lockfiles": [],
-      "digest": "xxh3-64:8295cc775198eea1"
+      "digest": "xxh3-64:cc07b4a0ca04f625"
     },
     "capabilities": [
       "class",
@@ -822,7 +822,9 @@
       "alias",
       "body_return",
       "diagnostics",
-      "inputs"
+      "inputs",
+      "claims",
+      "extrbs"
     ],
     "files": [
       {
@@ -1176,7 +1178,7 @@
             },
             "anchor": "26:dec6",
             "visibility": "public",
-            "contract": null,
+            "contract": "inline",
             "params": [
               {
                 "name": "value",
@@ -1186,18 +1188,25 @@
             ],
             "block": null,
             "body_return": {
-              "state": "dynamic",
-              "type": "untyped",
+              "state": "typed",
+              "type": "String",
               "provenance": "inferred",
               "path": null,
-              "from_site": null,
-              "cause": "inferred_return_untyped"
+              "from_site": null
             },
             "value": null,
             "alias_of": null
           }
         ],
-        "diagnostics": [],
+        "diagnostics": [
+          {
+            "rule": "def.return-type-mismatch",
+            "severity": "warning",
+            "message": "return-type mismatch on `reserved': declared Integer, inferred String",
+            "line": 27,
+            "column": 7
+          }
+        ],
         "inputs": []
       }
     ],
@@ -1405,38 +1414,37 @@
           "lib/boundaries.rb:431-458:0"
         ],
         "also_defined_at": [],
-        "basis": "single_site",
+        "basis": "contract",
         "overloads": [
           {
-            "rbs": "(untyped value) -> untyped",
+            "rbs": "(::String value) -> ::Integer",
             "params": [
               {
                 "name": "value",
                 "kind": "required",
                 "type": {
-                  "state": "dynamic",
-                  "type": "untyped",
-                  "provenance": "inferred",
+                  "state": "typed",
+                  "type": "::String",
+                  "provenance": "inline",
                   "path": null,
-                  "from_site": null,
-                  "cause": "inferred_return_untyped"
+                  "from_site": null
                 }
               }
             ],
             "block": null,
             "return": {
-              "state": "dynamic",
-              "type": "untyped",
-              "provenance": "inferred",
+              "state": "typed",
+              "type": "::Integer",
+              "provenance": "inline",
               "path": null,
-              "from_site": "lib/boundaries.rb:431-458:0",
-              "cause": "inferred_return_untyped"
+              "from_site": null
             }
           }
         ],
         "key": "[\"Signatures\",\"instance\",\"reserved\"]"
       }
     ],
+    "claims": null,
     "adapter": {
       "name": "zard-rigor",
       "version": "0.0.2",

@@ -63,7 +63,7 @@ Consumers style these hooks with their own stylesheet:
 - `.api-relationships`: written source references and reverse documentation links in a definition list.
 - `.api-hierarchy`: nested class relationship list, separate from module usage.
 
-An optional `lens` extension from `zard-rigor` supports Rigor 0.4.5's experimental
+An optional `lens` extension from `zard-rigor` supports Rigor 0.5.0's experimental
 `lens/v0` revision 1. Member signatures are shared across definitions; body
 returns belong to one definition. Dynamic and unavailable states retain their
 meaning. The renderer neither parses type text nor selects runtime winners.

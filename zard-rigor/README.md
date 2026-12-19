@@ -4,7 +4,7 @@ Optional, experimental adapter from the **released Rigor 0.5.0 CLI** to
 `zard-doc/v0` revisions 1 and 2. It accepts only `lens/v0` revision 1; this is not
 the future stable lens protocol. Neither `zard` nor `zard-doc` loads Rigor.
 
-Version 0.0.2 is the first release of this optional gem. Add `gem "zard-rigor", "~> 0.0.2"` to your Gemfile alongside `zard-doc`.
+Version 0.0.3 requires Rigor 0.5.0. Add `gem "zard-rigor", "~> 0.0.3"` to your Gemfile alongside `zard-doc`.
 It depends on `rbs ~> 4.0` to read signature text; RBS 4.2 alone would exclude Ruby 3.2.
 Install `zard-rigor` alongside `zard-doc`, and install `rigortype` 0.5.0 in
 the environment used by the executable. Projects using `rigor-rbs-inline`

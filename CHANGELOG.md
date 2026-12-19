@@ -6,14 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-20
+
+Control which declarations a documentation site publishes, link type names in Rigor lens signatures to their documentation, and move the optional lens adapter to Rigor 0.5.0.
+
 ### Added
 
+- Mark declarations with canonical `@api public` or `@api internal` intent, independent of Ruby visibility, and select the published set with root and per-scope publication allowlists. The selection applies to pages, links, relationships and JSON export, and internal or deprecated declarations are labeled ([#30](https://github.com/rigortype/zard/pull/30)).
+- Emit `zard-doc/v0` revision 2 JSON with explicit publication intent. `zard-rigor` and `zard-doc-astro` accept revisions 1 and 2 ([#30](https://github.com/rigortype/zard/pull/30)).
 - Link named class and module types in Rigor lens signatures to their documented declarations, within the binding's documentation scope and then its direct documentation dependencies. Ambiguous and excluded declarations stay literal with diagnostics ([#17](https://github.com/rigortype/zard/issues/17), [#32](https://github.com/rigortype/zard/pull/32)).
 - Accept file-layout exports in `zard-doc-astro`.
 
 ### Changed
 
-- Require Rigor 0.5.0 for experimental lens exports; Rigor 0.4.5 is no longer accepted. Rigor 0.5.0 reads `# @extrbs` lines, and files using `# @rbs generic` need `reader: rbs-inline` to keep their inline signatures ([#34](https://github.com/rigortype/zard/issues/34)).
+- Require Rigor 0.5.0 for experimental lens exports; Rigor 0.4.5 is no longer accepted. Rigor 0.5.0 reads `# @extrbs` lines, and files using `# @rbs generic` need `reader: rbs-inline` to keep their inline signatures ([#34](https://github.com/rigortype/zard/issues/34), [#35](https://github.com/rigortype/zard/pull/35)).
+- Record the supported `rigor:v1` type grammar in enriched exports; `zard-doc-astro` rejects enriched exports with a missing or different grammar before rendering.
+
+### Fixed
+
+- Diagnose implicit numbered and `it` block parameters instead of failing or exporting a fabricated signature, leave defaults containing nested heredocs unavailable, and render block trailing commas correctly ([#15](https://github.com/rigortype/zard/issues/15), [#29](https://github.com/rigortype/zard/pull/29)).
 
 ## [0.0.2] - 2026-10-19
 
@@ -47,6 +58,7 @@ The first ZARD release separates Ruby API documentation from RBS and Rigor contr
 - Provide `zard-doc render` and `zard-doc lint` for files, recursive directories, and standard input, with deterministic path ordering and no partial Markdown on input errors.
 - Distribute `zard` and `zard-doc` as separate gems for Ruby 3.2 and newer, with a usage guide and a complete multi-file example.
 
-[Unreleased]: https://github.com/rigortype/zard/compare/v0.0.2...HEAD
+[Unreleased]: https://github.com/rigortype/zard/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/rigortype/zard/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/rigortype/zard/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/rigortype/zard/tree/v0.0.1

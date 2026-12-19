@@ -1,10 +1,10 @@
-# ZARD 0.0.2 usage
+# ZARD 0.0.3 usage
 
-ZARD parses Ruby source into a versioned model. The separate `zard-doc` gem renders human-facing API documentation. Install the 0.0.2 pair with Bundler:
+ZARD parses Ruby source into a versioned model. The separate `zard-doc` gem renders human-facing API documentation. Install the 0.0.3 pair with Bundler:
 
 ```ruby
-gem "zard", "~> 0.0.2"
-gem "zard-doc", "~> 0.0.2"
+gem "zard", "~> 0.0.3"
+gem "zard-doc", "~> 0.0.3"
 ```
 
 The gems require Ruby 3.2 or newer. The project is pre-1.0: the model has an explicit `Zard::Model::V1` namespace, but no general compatibility guarantee has been established yet. Review release notes when upgrading; pre-1.0 releases may change APIs and behavior.
@@ -24,7 +24,7 @@ markdown = Zard::Doc.render(document)
 
 ## Format annotations
 
-Version 0.0.2 provides `Zard.format` and `zard-doc format`:
+Version 0.0.3 provides `Zard.format` and `zard-doc format`:
 
 ```ruby
 result = Zard.format(source, path: "lib/example.rb")
@@ -138,7 +138,7 @@ Visibility forms supported by the parser include bare visibility calls, inline f
 
 ### Build a documentation tree
 
-Version 0.0.2 provides `zard-doc build`. Define named documentation scopes in a YAML file:
+Version 0.0.3 provides `zard-doc build`. Define named documentation scopes in a YAML file:
 
 ```yaml
 docroot: docs/api

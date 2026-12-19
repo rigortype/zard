@@ -2315,7 +2315,7 @@
     "revision": 1,
     "producer": {
       "name": "rigor",
-      "version": "0.4.5",
+      "version": "0.5.0",
       "engine_source": null
     },
     "context": {
@@ -2329,11 +2329,11 @@
       "plugins": [
         {
           "id": "rbs-inline",
-          "version": "0.4.5"
+          "version": "0.5.0"
         }
       ],
       "lockfiles": [],
-      "digest": "xxh3-64:d0c72ffa9983273b"
+      "digest": "xxh3-64:b7badc86c849a75f"
     },
     "capabilities": [
       "class",
@@ -2346,7 +2346,9 @@
       "alias",
       "body_return",
       "diagnostics",
-      "inputs"
+      "inputs",
+      "claims",
+      "extrbs"
     ],
     "files": [
       {
@@ -3950,6 +3952,7 @@
         "key": "[\"Shared::Thing\",\"instance\",\"link\"]"
       }
     ],
+    "claims": null,
     "adapter": {
       "name": "zard-rigor",
       "version": "0.0.2",

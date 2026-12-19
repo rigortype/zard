@@ -4,7 +4,7 @@ import test from 'node:test';
 import { createReference } from '../src/index.mjs';
 import { parseTypeReferences, renderSignature } from '../src/type-references.mjs';
 
-// Real zard-doc + Rigor 0.4.5 output over test/fixtures/rigor_lens/type_references.
+// Real zard-doc + Rigor 0.5.0 output over test/fixtures/rigor_lens/type_references.
 const load = (name) => JSON.parse(readFileSync(new URL(`fixtures/${name}`, import.meta.url), 'utf8'));
 const exports = { namespace: () => load('type-references-export.json'), file: () => load('type-references-file-export.json') };
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

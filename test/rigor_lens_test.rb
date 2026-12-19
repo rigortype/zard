@@ -109,6 +109,7 @@ class RigorLensTest < Minitest::Test
         ->(data) { data["revision"] = 2 },
         ->(data) { data.fetch("producer")["version"] = "0.4.3" },
         ->(data) { data.fetch("producer")["version"] = "0.4.4" },
+        ->(data) { data.fetch("producer")["version"] = "0.4.5" },
         ->(data) { data.fetch("files").pop },
         ->(data) { data.fetch("members").first["sites"] = ["missing"] },
         ->(data) { data.fetch("members").find { |member| member["basis"] == "contested" }["overloads"] = [{}] }
@@ -145,7 +146,7 @@ class RigorLensTest < Minitest::Test
 
     with_project do |root, export|
       lens = Zard::Rigor::Lens.new(root: root, command: command).enrich(export, base: root).fetch("lens")
-      assert_equal "0.4.5", lens.fetch("producer").fetch("version")
+      assert_equal Zard::Rigor::Compatibility::DATA.fetch("default_version"), lens.fetch("producer").fetch("version")
       expected = fixture_document
       assert_equal expected.fetch("files").map { |file| file.fetch("digest") }, lens.fetch("files").map { |file| file.fetch("digest") }
       expected_members = expected.fetch("members").select do |member|

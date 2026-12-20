@@ -2,8 +2,8 @@
   "schema": "zard-doc/v0",
   "revision": 2,
   "producer": {
-    "zard": "0.0.2",
-    "zard_doc": "0.0.2"
+    "zard": "0.0.3",
+    "zard_doc": "0.0.3"
   },
   "layout": "file",
   "scopes": [
@@ -3915,7 +3915,7 @@
     "claims": null,
     "adapter": {
       "name": "zard-rigor",
-      "version": "0.0.2",
+      "version": "0.0.3",
       "grammar": "rigor:v1"
     },
     "project": ".",

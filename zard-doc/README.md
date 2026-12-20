@@ -2,11 +2,11 @@
 
 `zard-doc` renders API documentation from the versioned model produced by `zard`.
 
-See the [ZARD usage guide](https://github.com/rigortype/zard/blob/master/docs/usage.md) for installation, canonical tag syntax, model access, limitations, and exit codes. Install the 0.0.2 pair with Bundler:
+See the [ZARD usage guide](https://github.com/rigortype/zard/blob/master/docs/usage.md) for installation, canonical tag syntax, model access, limitations, and exit codes. Install the 0.0.3 pair with Bundler:
 
 ```ruby
-gem "zard", "~> 0.0.2"
-gem "zard-doc", "~> 0.0.2"
+gem "zard", "~> 0.0.3"
+gem "zard-doc", "~> 0.0.3"
 ```
 
 ```ruby
@@ -32,11 +32,11 @@ Render Markdown to standard output with:
 zard-doc render lib
 ```
 
-Version 0.0.2 provides hierarchical monorepo documentation with `zard-doc build --config zard-doc.yml`. Named scopes separate applications; namespace or file layouts, direct documentation dependencies, and managed output updates are described in the [usage guide](https://github.com/rigortype/zard/blob/master/docs/usage.md#build-a-documentation-tree). Optional experimental Rigor lens integration is provided by the separate `zard-rigor` gem.
+Version 0.0.3 provides hierarchical monorepo documentation with `zard-doc build --config zard-doc.yml`. Named scopes separate applications; namespace or file layouts, direct documentation dependencies, and managed output updates are described in the [usage guide](https://github.com/rigortype/zard/blob/master/docs/usage.md#build-a-documentation-tree). Optional experimental Rigor lens integration is provided by the separate `zard-rigor` gem.
 
 `zard-doc build --config zard-doc.yml --format json` exports one experimental JSON document to stdout instead of publishing Markdown. It includes declarations selected by independent Ruby visibility and documentation intent policies, with or without prose, plus unparsed contracts, source provenance and digests, and scoped page assignments and links. Both axes default to public. Use the canonical `@api internal — explanation` marker for an internal declaration; an unmarked declaration has public documentation intent. See the [JSON export contract](https://github.com/rigortype/zard/blob/master/docs/json-export.md) for root and per-scope `publication` settings. The export needs no Rigor installation and is not a Rigor lens result.
 
-Version 0.0.2 also provides annotation formatting:
+Version 0.0.3 also provides annotation formatting:
 
 ```console
 zard-doc format lib/example.rb

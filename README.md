@@ -4,7 +4,7 @@
 
 Use it on its own or alongside RBS and a type checker. Documentation and type contracts stay separate, so each can evolve without duplicating the other.
 
-> **Status**: Under active design (pre-1.0). Version 0.0.2 parses Ruby source into a versioned model (`Zard::Model::V1`), generates Markdown documentation, and exports experimental JSON for static sites.
+> **Status**: Under active design (pre-1.0). Version 0.0.3 parses Ruby source into a versioned model (`Zard::Model::V1`), generates Markdown documentation, and exports experimental JSON for static sites.
 
 ---
 
@@ -50,7 +50,7 @@ This documentation stands on its own. If the method also has type contracts, kee
 
 ## Architecture & Packages
 
-ZARD separates parsing, documentation generation, optional type enrichment, and site presentation into packages. The three Ruby gems are released as 0.0.2; the Astro package is not yet released.
+ZARD separates parsing, documentation generation, optional type enrichment, and site presentation into packages. The three Ruby gems are released as 0.0.3; the Astro package is not yet released.
 
 | Package | Role | Description |
 | --- | --- | --- |
@@ -63,12 +63,12 @@ ZARD separates parsing, documentation generation, optional type enrichment, and 
 
 ## Installation
 
-Install [zard](https://rubygems.org/gems/zard) and [zard-doc](https://rubygems.org/gems/zard-doc) 0.0.2 from RubyGems by adding the pair to your Gemfile:
+Install [zard](https://rubygems.org/gems/zard) and [zard-doc](https://rubygems.org/gems/zard-doc) 0.0.3 from RubyGems by adding the pair to your Gemfile:
 
 ```ruby
 # Gemfile
-gem "zard", "~> 0.0.2"
-gem "zard-doc", "~> 0.0.2"
+gem "zard", "~> 0.0.3"
+gem "zard-doc", "~> 0.0.3"
 ```
 
 Run `bundle install` after adding the gems to your Gemfile.
@@ -125,7 +125,7 @@ markdown = Zard::Doc.render(document)
 
 The renderer emits documented public declarations and supports class, module, constant, attribute, and method prose, as well as `@param`, `@return`, `@yieldparam`, `@yieldreturn`, `@option`, `@raise`, `@note`, `@see`, `@deprecated`, and `@example`. Contracts remain in the model and are not duplicated into API prose.
 
-Version 0.0.2 provides `zard-doc build --config zard-doc.yml --format json` for static-site consumers. It exports public declarations, documentation, unparsed contracts, source provenance, and scoped page/link metadata to stdout without publishing files. This experimental [JSON export](docs/json-export.md) works independently of Rigor; install the optional `zard-rigor` gem to enrich it with reviewed lens facts.
+Version 0.0.3 provides `zard-doc build --config zard-doc.yml --format json` for static-site consumers. It exports public declarations, documentation, unparsed contracts, source provenance, and scoped page/link metadata to stdout without publishing files. This experimental [JSON export](docs/json-export.md) works independently of Rigor; install the optional `zard-rigor` gem to enrich it with reviewed lens facts.
 
 The experimental [`zard-doc-astro`](zard-doc-astro/README.md) JavaScript package owns unstyled API presentation and a separate Starlight adapter. Consumer sites own CSS, source acquisition, localization and publication; the Ruby gems do not depend on Astro.
 
